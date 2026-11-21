@@ -1,79 +1,110 @@
+import java.util.Locale;
 import java.util.Scanner;
+import java.util.Random;
 
 
 public class Main {
 
     public static void main (String[] args){
 
-        // This is my First Java Program.
+       boolean isStudent = true;
+       boolean ischemistryStudent = true;
+       double value = 0.0007;
 
-        /*
-          Multi Line Payment
-         */
-        System.out.println("Hello, I am Nikhil Gharge");
-        System.out.println("I like Pizza , its really good");
+       if(isStudent){
+           System.out.println("Yes he is student");
+           if(ischemistryStudent){
+               System.out.println("Yes he is chemistry student");
+           }
+       }else {
+           System.out.println("he is not a student");
+       }
 
-        //Variable = Resuable container for a value
+        System.out.printf("The value is %.3f", value);
 
-        // Primitive = Simple value stored directly in memory ( stack )
-        // Reference = Memory address ( stack ) that points to the ( heap )
+       //String Methods
+        String name = "Nikhil";
 
-        int firstNumber = 10;
-        int secondNumber = 20;
+        int length = name.length();
+        char letter = name.charAt(0);
 
-        System.out.println(firstNumber + secondNumber);
+        System.out.println("\n" + letter);
 
-        double decimalNumber = 30.5;
+        int lastIndex = name.lastIndexOf("l");
+        System.out.println(lastIndex);
 
-        System.out.println("The decimal number is " + decimalNumber);
-
-        double temperature = 19.7;
-
-        System.out.println("The temperature outside is " + temperature);
-
-        boolean isStudent = true;
-
-        System.out.println("He is " + isStudent);
-
-        boolean forSale = true;
-
-        System.out.println("it is " + forSale);
-
-        if( isStudent){
-            System.out.println("You are student");
-        }else{
-            System.out.println("You are not student");
-        }
-
-        // Reference
-
-        //Array
-
-        String name = "Nikhil Gharge";
+        name = name.toUpperCase();
         System.out.println(name);
 
-        String email  = "nikhilgharge93@gamil.com";
-        System.out.println(email);
+        name = name.toLowerCase();
 
-        char currency = '$';
+        if(name.contains(" ")){
+            System.out.println("Your name contains no space");
+        }else{
+            System.out.println("Your name does not contain any spaces");
+        }
 
+        //Substrings - A method use to extract a portion of a string
 
-        //Scanner
+        String email = "nikhilgharge93@gmail.com";
+        String username = email.substring(0, 6);
+
+        String domain = email.substring(15, 24);
+        System.out.println(domain);
+
+        // weight * 0.453592 ( lbs to weights )
+
+        // weight * 2.20462
+
+        double weightLbs;
+        double weightKgs;
+
 
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter your name :");
-        String result = scanner.nextLine();
+        System.out.println("Enter your weight in lbs : ");
 
-        System.out.println("Enter your age : ");
-        int age = scanner.nextInt();
+        weightLbs = scanner.nextDouble();
+
+        System.out.printf("The user weight is %.3f in lbs", weightLbs);
+
+        System.out.println("\n " + "The weight for user " + (weightLbs * .453592));
+
+        System.out.println("Enter your weight in kgs :");
+
+        weightKgs = scanner.nextDouble();
+
+        System.out.println("The user weight is in kgs" + weightKgs);
+
+        System.out.printf("\n" + "The weight for user in %.3f lbs ", (weightLbs * 2.20462));
 
 
-        System.out.println("Enter your gpa: ");
-        double gpa = scanner.nextDouble();
+        // ternary operator
 
-        System.out.println("Hello " + result + " and age is : " + age + "and gpa is " + gpa);
+        int score = 75;
 
-        scanner.close();
+        String distinction = score >= 75 ? "Distinction" : "Second class";
+
+        System.out.println("The user scoreboard is " + distinction);
+
+        // Temp conversion program
+
+        double temp;
+        double newTemp;
+        String unit;
+
+        System.out.println("Enter the temp : ");
+        temp = scanner.nextDouble();
+
+        System.out.println("Ask the user if he wants to convert in C or F");
+        unit = scanner.next().toUpperCase();
+
+        newTemp = (unit.equals("C")) ? (temp - 32) * 5 / 9 : (temp * 5 / 9) + 32;
+
+        System.out.printf("%.1f%s", newTemp, unit);
+
+
+
+
 
     }
 }
